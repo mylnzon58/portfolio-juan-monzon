@@ -3,27 +3,30 @@
   "indexLabel": "01",
   "track": "main-work",
   "layoutVariant": "featured",
-  "roleBadge": "Foco diario · Producción",
+  "roleBadge": "Servicio activo · remisesnext.com",
   "title": "Remises Next",
-  "category": "Plataforma Marca Blanca",
-  "metric": "+90 vehículos activos",
-  "summary": "Plataforma de gestión en marca blanca para remiserías del interior argentino. Moderniza el despacho, las tarifas y el control diario sin cambiar la forma en que trabajan operadoras, choferes y dueños.",
-  "outcome": "En operación diaria en Remises Norte (Villaguay, Entre Ríos), la flota más grande de la ciudad.",
+  "category": "Modernización de Remiserías · Marca Blanca",
+  "metric": "Telemetría GPS · 24/7",
+  "summary": "Servicio integral en remisesnext.com para modernizar remiserías tradicionales sin romper su forma de trabajar: telemetría GPS en tiempo real, app para clientes y choferes, mapa en base y digitalización centralizada de ticketera y taxímetro.",
+  "outcome": "Resuelve los problemas reales del rubro —cambios masivos de tarifa en 1 clic, cobro parejo por GPS, control para dueños y marca propia frente a apps externas— con soporte directo.",
   "highlights": [
-    "Despacho en tiempo real unificando teléfono, WhatsApp y app en una sola pantalla.",
-    "Tiquetera digital que sigue funcionando incluso ante cortes de señal.",
-    "Actualización masiva de tarifas por GPS y controles antifraude.",
-    "Portal privado para dueños de flota con panel estadístico y apps Android para choferes."
+    "Telemetría GPS en tiempo real: ubicación exacta de cada móvil, cobro parejo y alertas antifraude.",
+    "App para clientes y app para choferes con la marca propia de tu remisería en Google Play.",
+    "Base operativa con mapa en vivo: unifica teléfono, WhatsApp y app respetando el trabajo de las operadoras.",
+    "Digitalización y centralización de ticketera y taxímetro: actualizás tarifas en toda la flota en 1 clic sin ir al taller.",
+    "Diseñado entendiendo la cultura de las remiserías: viajes sin destino fijo, calles de ripio y operación offline ante cortes de señal.",
+    "Portal privado para dueños de móviles con estado en vivo, cierres de turno y autorización de choferes."
   ],
   "stack": [
-    "Tiempo Real",
-    "Apps Android",
-    "GPS & Tarifas",
+    "Telemetría GPS",
+    "App Cliente & Chofer",
+    "Base en Tiempo Real",
+    "Ticketera Digital",
     "Offline-First",
     "Marca Blanca"
   ],
   "image": "../../assets/images/project-remises.webp",
-  "imageAlt": "Flota de vehículos operando de noche con el sistema de gestión en tiempo real Remises Next",
+  "imageAlt": "Operación nocturna de vehículos gestionados con la plataforma en tiempo real Remises Next",
   "mediaTone": "dark",
   "links": {
     "demo": "https://remisesnext.com/"

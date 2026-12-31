@@ -1,0 +1,25 @@
+{
+  "order": 4,
+  "indexLabel": "03",
+  "track": "saas",
+  "layoutVariant": "half",
+  "title": "FederalFood Index",
+  "category": "Datos en Vivo · Argentina",
+  "metric": "24 provincias · 48 alimentos",
+  "summary": "Monitoreo diario e independiente de la inflación alimentaria real en las 24 provincias argentinas, comparando productos idénticos en 22 cadenas privadas sin usar datos estatales en el cálculo.",
+  "outcome": "ETL diario automatizado en GitHub Actions y snapshots en Cloudflare R2/D1 (0 lecturas de base de datos en visitas públicas), con contraste separado frente a INDEC, REM y CER.",
+  "stack": [
+    "TypeScript",
+    "Cloudflare Workers",
+    "D1 & R2",
+    "Python ETL"
+  ],
+  "image": "../../assets/images/project-federalfood.webp",
+  "imageAlt": "Panel público de FederalFood Index midiendo inflación alimentaria diaria en 59 ciudades y 24 provincias",
+  "mediaTone": "light",
+  "links": {
+    "demo": "https://federalfood-index.mylnzon58.workers.dev"
+  },
+  "accentTone": "coral"
+}
+

@@ -3,26 +3,27 @@
   "indexLabel": "01",
   "track": "saas",
   "layoutVariant": "featured",
-  "roleBadge": "Proyecto propio principal",
+  "roleBadge": "Segundo proyecto · Tiempo libre",
   "title": "Anuncero.press",
-  "category": "AdTech Self-Serve · B2B",
-  "metric": "0% comisión · Live",
-  "summary": "Infraestructura publicitaria de autoservicio para que diarios digitales y medios locales vendan espacios publicitarios de forma directa, simple y sin depender de idas y vueltas por WhatsApp.",
-  "outcome": "Cada anunciante elige espacio, sube su pieza, paga directo al medio y el anuncio se publica automáticamente bajo el control editorial del propietario.",
+  "category": "AdTech Autoservicio · B2B",
+  "metric": "0% comisión · +40 medios",
+  "summary": "Plataforma de publicidad directa en autoservicio para diarios digitales, portales de noticias y radios locales. Configurás tus espacios una sola vez y Anuncero los vende, cobra y publica automáticamente.",
+  "outcome": "Con el plugin oficial de WordPress (cero código) y cobro directo a Mercado Pago o CBU, el 100% de cada venta queda para el medio sin gestionar banners por WhatsApp.",
   "highlights": [
-    "El medio define sus tarifas y recibe el 100% del pago directo en su cuenta.",
-    "Flujo de compra simple pensado para comercios locales sin perfil técnico.",
-    "Captador automático de leads cuando hay espacios publicitarios disponibles."
+    "Plugin oficial de WordPress con instalación en 1 minuto e inyección automática de espacios publicitarios sin tocar código.",
+    "0% de comisión: cada comercio elige su espacio, sube su banner y paga directo a la cuenta del medio.",
+    "Piloto automático de inventario: al vencer la pauta, el banner se retira solo y el espacio vuelve a quedar disponible."
   ],
   "stack": [
     "Next.js",
     "TypeScript",
-    "PostgreSQL",
-    "Pagos Directos",
-    "UX de Conversión"
+    "Plugin WordPress",
+    "AdServer",
+    "Mercado Pago",
+    "PostgreSQL"
   ],
   "image": "../../assets/images/project-anuncero.webp",
-  "imageAlt": "Interfaz de Anuncero.press mostrando selector de bloques publicitarios, 0% comisión y publicación directa para medios",
+  "imageAlt": "Interfaz de Anuncero.press mostrando venta directa de espacios publicitarios, plugin WordPress y 0% comisión",
   "mediaTone": "light",
   "links": {
     "demo": "https://www.anuncero.press/"

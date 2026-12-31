@@ -1,13 +1,13 @@
 {
-  "order": 6,
+  "order": 8,
   "indexLabel": "01",
   "track": "opensource",
   "layoutVariant": "half",
   "title": "Gravoz AI",
   "category": "DevTools · Open Source",
-  "metric": "+2.400 descargas",
+  "metric": "+2.600 descargas",
   "summary": "Asistente de voz nativo para Google Antigravity IDE con 8 voces de Google Gemini en tres niveles de profundidad (Al grano, Normal y Técnico).",
-  "outcome": "Superó las 2.400 descargas (5.0★) en Open VSX Store narrando planes y código con contexto del proyecto activo.",
+  "outcome": "Superó las 2.600 descargas (5.0★) en Open VSX Store narrando planes y código con contexto del proyecto activo.",
   "stack": [
     "TypeScript",
     "VS Code API",

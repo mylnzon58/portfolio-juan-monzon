@@ -1,0 +1,25 @@
+{
+  "order": 3,
+  "indexLabel": "02",
+  "track": "saas",
+  "layoutVariant": "half",
+  "title": "OjoDePlacaAI",
+  "category": "IA Visual & Voz · Microelectrónica",
+  "metric": "USB UVC · Voz Live",
+  "summary": "Copiloto visual por voz para microscopios USB UVC y cámara Android que guía diagnósticos de microelectrónica y soldadura en tiempo real sin soltar el cautín ni el multímetro.",
+  "outcome": "Integra Gemini Live API, seguridad electrónica determinista (alerta HOT/COLD antes de calor), enciclopedia ECG/SMD offline y Panel PC por QR sobre Cloudflare Workers, D1 y R2.",
+  "stack": [
+    "Flutter Android",
+    "USB UVC OTG",
+    "Gemini Live API",
+    "Cloudflare D1 & R2"
+  ],
+  "image": "../../assets/images/project-ojodeplacaai.webp",
+  "imageAlt": "Landing y banco de diagnóstico de OjoDePlacaAI con microscopio USB UVC y guía por voz para microelectrónica",
+  "mediaTone": "light",
+  "links": {
+    "demo": "https://ojodeplacaai-api.mylnzon58.workers.dev"
+  },
+  "accentTone": "blue"
+}
+

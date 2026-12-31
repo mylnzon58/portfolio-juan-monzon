@@ -1,11 +1,11 @@
 {
   "meta": {
     "lang": "es-AR",
-    "title": "Juan José Monzón — Desarrollador Full Stack & Creador de Productos Digitales",
-    "description": "Portfolio de Juan José Monzón. Fundador de Remises Next, creador de Anuncero.press, desarrollos a medida en código cerrado, UX/CRO y herramientas open-source.",
+    "title": "Juan José Monzón — Full Stack Developer & IA · Creador de Productos Digitales",
+    "description": "Full Stack Developer e IA con más de 9 años construyendo, desplegando y monetizando software. Hoy ofrezco Remises Next (remisesnext.com) para modernizar remiserías y desarrollo Anuncero.press para medios digitales.",
     "ogImage": "/og-image.jpg",
-    "ogImageAlt": "Juan José Monzón — Desarrollador Full Stack y Creador de Productos Digitales en Argentina",
-    "jobTitle": "Desarrollador Full Stack & Creador de Productos Digitales",
+    "ogImageAlt": "Juan José Monzón — Full Stack Developer e IA, creador de Remises Next y Anuncero.press",
+    "jobTitle": "Full Stack Developer & IA · Creador de Productos Digitales",
     "country": "Argentina",
     "sameAs": [
       "https://github.com/mylnzon58",
@@ -37,14 +37,14 @@
     }
   },
   "hero": {
-    "locationLine": "Villaguay, Entre Ríos, Argentina · Trabajo remoto",
-    "focusPillLabel": "Remises Next",
-    "focusPillDetail": "Mi trabajo diario en producción",
+    "locationLine": "Entre Ríos, Argentina · Trabajo remoto",
+    "focusPillLabel": "Hoy: Remises Next",
+    "focusPillDetail": "remisesnext.com",
     "fullName": "Juan José Monzón",
-    "roleLine": "Desarrollador Full Stack & Creador de Productos Digitales",
-    "thesis": "Más de nueve años llevando software desde la idea hasta la calle: combino desarrollo full stack, psicología de diseño orientada a conversión, IA aplicada y oficio real en producción.",
+    "roleLine": "Full Stack Developer & IA · Creador de Productos Digitales",
+    "thesis": "Más de 9 años construyendo, desplegando y monetizando software. Hoy ofrezco Remises Next para modernizar remiserías tradicionales y en mi tiempo libre desarrollo Anuncero.press y productos propios con IA.",
     "primaryCta": {
-      "label": "Ver Remises Next",
+      "label": "Ver servicio Remises Next",
       "href": "#remises-next",
       "external": false
     },
@@ -57,60 +57,60 @@
     "avatarAlt": "Retrato de Juan José Monzón",
     "coverImage": "../../assets/images/hero-cover.jpg",
     "coverAlt": "Juan José Monzón trabajando en su MacBook Pro junto a su hijo frente al río en Argentina",
-    "coverCaption": "Oficio, criterio técnico y productos pensados para personas reales",
+    "coverCaption": "Full Stack, IA aplicada y software funcionando todos los días · Argentina",
     "ledger": [
-      { "value": "+9 años", "label": "Desarrollando y operando productos en producción", "tone": "blue" },
-      { "value": "+90 móviles", "label": "Flota activa en Remises Norte (Villaguay)", "tone": "emerald" },
+      { "value": "+9 años", "label": "Construyendo, desplegando y monetizando software", "tone": "blue" },
+      { "value": "100%", "label": "Marca blanca y soporte directo en Remises Next", "tone": "emerald" },
       { "value": "+745K", "label": "Clics gestionados en Google Ads Search", "tone": "indigo" },
-      { "value": "+2.400", "label": "Descargas de Gravoz AI en Open VSX", "tone": "coral", "liveMetric": "gravoz-downloads" }
+      { "value": "+2.600", "label": "Descargas de Gravoz AI en Open VSX", "tone": "coral", "liveMetric": "gravoz-downloads" }
     ]
   },
   "sections": {
     "mainWork": {
-      "kicker": "01 · Trabajo principal",
-      "title": "A lo que me dedico cada día",
-      "subtitle": "Mi foco diario está en Remises Next: llevar tecnología moderna y simple a remiserías tradicionales del interior argentino, respetando cómo trabajan operadoras, choferes y dueños.",
-      "caseTitle": "Caso real en producción — Remises Norte",
-      "caseBody": "Implementación a medida en la flota más grande de Villaguay, Entre Ríos (+90 vehículos activos), con adopción diaria real por parte de operadoras, choferes y dueños.",
-      "modelTitle": "Modelo marca blanca & cercanía",
-      "modelBody": "Software entregado con la identidad de cada remisería, acompañamiento presencial en el arranque y soporte directo hasta que el equipo trabaja de forma autónoma.",
-      "ctaLabel": "Visitar remisesnext.com",
+      "kicker": "01 · Servicio principal hoy",
+      "title": "Remises Next: modernización real para remiserías",
+      "subtitle": "Hoy me centro en ofrecer el servicio de Remises Next (remisesnext.com): llevo telemetría GPS en tiempo real, app cliente, app chofer, base con mapa en vivo y ticketera digital a remiserías tradicionales, respetando su forma de trabajar.",
+      "caseTitle": "Conocimiento profundo del nicho",
+      "caseBody": "Entiendo por dentro el proceso cultural y diario de una remisería: la base, las operadoras, los choferes, los dueños de autos, los viajes sin destino fijo y la confianza con los vecinos. Validado en operación diaria real con remisería cliente.",
+      "modelTitle": "Servicio marca blanca en remisesnext.com",
+      "modelBody": "Cada remisería sale con su propia marca en Google Play y web institucional, adaptación a las reglas de tu agencia, acompañamiento directo y un esquema donde pagás solo por auto que trabaja.",
+      "ctaLabel": "Ver soluciones en remisesnext.com",
       "videoScenes": [
         {
           "id": "flota-nocturna",
-          "label": "01 · Flota",
-          "caption": "Operación nocturna en vivo · +90 vehículos activos en Remises Norte (Villaguay)",
+          "label": "01 · Base en vivo",
+          "caption": "Mapa en tiempo real y telemetría GPS para despachar rápido manteniendo el control en la base",
           "videoSrc": "/videos/remises-flota.mp4",
           "posterImage": "../../assets/images/project-remises.webp",
-          "alt": "Flota nocturna operando con el sistema de despacho en tiempo real Remises Next"
+          "alt": "Flota nocturna operando con telemetría GPS y mapa en tiempo real de Remises Next"
         },
         {
           "id": "traslado-ejecutivo",
-          "label": "02 · En calle",
-          "caption": "Despacho unificado de teléfono, WhatsApp y app con tarifas actualizadas por GPS",
+          "label": "02 · App & GPS",
+          "caption": "App cliente con marca propia, pedidos por teléfono/WhatsApp y cobro parejo por GPS",
           "videoSrc": "/videos/remises-ejecutivo.mp4",
           "posterImage": "../../assets/images/project-remises-hero.webp",
-          "alt": "Vehículo urbano realizando traslado gestionado con Remises Next"
+          "alt": "Traslado urbano gestionado con tarifas centralizadas por GPS en Remises Next"
         },
         {
           "id": "en-cabina",
-          "label": "03 · En cabina",
-          "caption": "Apps Android propias para choferes y tiquetera digital preparada para cortes de señal",
+          "label": "03 · Chofer & Ticketera",
+          "caption": "App Android para choferes y digitalización de ticketera/taxímetro lista para cortes de señal",
           "videoSrc": "/videos/remises-cabina.mp4",
           "posterImage": "../../assets/images/project-remises-cabina.webp",
-          "alt": "Vista en cabina de chofer operando con la aplicación Android de Remises Next"
+          "alt": "Vista en cabina de chofer operando con la app Android y ticketera digital de Remises Next"
         }
       ]
     },
     "saas": {
-      "kicker": "02 · Productos propios & SaaS",
-      "title": "Plataformas que construyo por cuenta propia",
-      "subtitle": "Separados de mi operación diaria, estos son mis proyectos monetizables propios — encabezados por Anuncero.press, mi proyecto más sólido en desarrollo activo."
+      "kicker": "02 · Segundo proyecto & productos propios",
+      "title": "Anuncero y plataformas propias en paralelo",
+      "subtitle": "En mi tiempo libre desarrollo Anuncero.press —mi segundo proyecto principal para medios digitales— junto a productos propios con IA aplicada, datos en tiempo real y SaaS multi-tenant."
     },
     "delivered": {
       "kicker": "03 · Entregas a medida & código cerrado",
       "title": "Trabajo entregado, vendido y en operación",
-      "subtitle": "Sistemas serios desarrollados para clientes, comercios y equipos cuyo código es privado por acuerdos comerciales o propiedad de negocio.",
+      "subtitle": "Sistemas desarrollados para clientes, comercios y equipos cuyo código es privado por acuerdos comerciales o propiedad de negocio.",
       "items": [
         {
           "title": "Plataforma SaaS de gestión y geolocalización",
@@ -191,11 +191,23 @@
       ]
     },
     "opensource": {
-      "kicker": "04 · Open Source & soluciones puntuales",
+      "kicker": "04 · Open Source & herramientas abiertas",
       "title": "Herramientas abiertas para la comunidad",
-      "subtitle": "Soluciones técnicas puntuales creadas para resolver fricciones reales de productividad, redes, Android TV y hardware — liberadas con código abierto.",
-      "archiveTitle": "Más utilidades puntuales y extensiones abiertas",
+      "subtitle": "Soluciones técnicas puntuales creadas para resolver fricciones concretas de productividad, redes, escritorio Linux, Android TV y hardware — publicadas con código abierto.",
+      "archiveTitle": "Más herramientas y utilidades open-source",
       "archiveItems": [
+        {
+          "title": "CleanPulse",
+          "summary": "Limpiador flotante de escritorio y monitor RAM/CPU en vivo para Ubuntu 24.04 (núcleo Rust 456 KB sin dependencias + GTK4/Cairo).",
+          "metric": "Open Source · Rust",
+          "href": "https://github.com/mylnzon58/cleanpulse"
+        },
+        {
+          "title": "Project X ARMv7 Suite",
+          "summary": "Suite no destructiva en Go puro para consolas ARMv7 (ATM7051): launcher 800×480, Auto-Turbo, audio ALSA 32-bit y DOOM nativo.",
+          "metric": "Open Source · Go",
+          "href": "https://mylnzon58.github.io/project-x-atm7051-suite/"
+        },
         {
           "title": "Support TV Desktop",
           "summary": "Instalador open-source (Windows, macOS y Linux) para Support TV de Villaguay con PiP, Modo Cine y Widevine.",
@@ -204,7 +216,7 @@
         },
         {
           "title": "Lector TTS Chrome",
-          "summary": "Extensión gratuita de texto a voz para artículos y documentación publicada en Chrome Web Store.",
+          "summary": "Extensión gratuita de texto a voz para artículos y documentación publicada en Chrome Web Store (~1.000 usuarios semanales).",
           "metric": "+2.000 descargas",
           "href": "https://chromewebstore.google.com/detail/ofiokicamkblihcegnjnjngfooehhgfk"
         },
@@ -235,26 +247,26 @@
       ]
     },
     "craft": {
-      "kicker": "05 · Psicología UX, CRO & Crecimiento Real",
-      "title": "Diseñar para personas y medir con datos reales",
-      "subtitle": "Un buen producto no solo compila bien: reduce fricción cognitiva, guía la decisión del usuario y se valida con tráfico, conversiones y retención reales.",
-      "principlesTitle": "Leyes de UX y conversión que aplico en cada producto",
+      "kicker": "05 · UX, Conversión & Crecimiento Real",
+      "title": "Diseñar claro y medir con datos reales",
+      "subtitle": "Un buen producto no solo compila bien: es fácil de entender, reduce pasos innecesarios y se valida con tráfico, conversiones y retención reales.",
+      "principlesTitle": "Principios de UX y conversión que aplico en cada proyecto",
       "principles": [
         {
           "name": "Ley de Hick",
-          "detail": "Menos opciones simultáneas para bajar la fatiga de decisión y hacer evidente el siguiente paso."
+          "detail": "Menos opciones simultáneas para bajar la carga mental y dejar siempre claro el siguiente paso."
         },
         {
           "name": "Ley de Fitts",
-          "detail": "Botones ergonómicos (>=44 px) y acciones clave al alcance inmediato en móvil y escritorio."
+          "detail": "Botones cómodos (>=44 px) y acciones clave al alcance inmediato tanto en celular como en escritorio."
         },
         {
           "name": "Efecto Von Restorff",
-          "detail": "Contraste real en la acción crítica para que la mirada nunca dude ni se pierda en ruido visual."
+          "detail": "Contraste claro en la acción principal para que el usuario nunca dude ni se pierda."
         },
         {
           "name": "Medición continua (CRO)",
-          "detail": "Decisiones apoyadas en GA4, Search Console, Hotjar y Clarity para corregir abandonos reales."
+          "detail": "Decisiones basadas en GA4, Search Console, Hotjar y Clarity para detectar y corregir abandonos reales."
         }
       ],
       "proofs": [
@@ -282,9 +294,9 @@
       "storeLabel": "Tienda"
     },
     "stack": {
-      "kicker": "06 · Criterio técnico",
+      "kicker": "06 · Stack y criterio técnico",
       "title": "Herramientas elegidas por contexto, no por moda",
-      "subtitle": "Decido entre serverless, VPS propio, web o código nativo según latencia, costo real de operación y mantenimiento a largo plazo.",
+      "subtitle": "Elijo entre serverless, VPS propio, web o código nativo según latencia, costo real de operación y facilidad de mantenimiento.",
       "groups": [
         {
           "id": "frontend",
@@ -297,7 +309,7 @@
             "Next.js",
             "React",
             "Tailwind CSS",
-            "Expo",
+            "Flutter & Expo",
             "UX & Conversión"
           ]
         },
@@ -308,7 +320,7 @@
           "summary": "Arquitectura multi-tenant, tiempo real y operación estable sin sobrecosto.",
           "items": [
             "Cloudflare Workers",
-            "Cloudflare D1",
+            "Cloudflare D1 & R2",
             "Supabase & RLS",
             "PostgreSQL",
             "Node.js",
@@ -322,9 +334,9 @@
           "icon": "cpu",
           "summary": "Código nativo donde cada kilobyte, temperatura y milisegundo importan.",
           "items": [
-            "Kotlin",
-            "Android TV SDK",
-            "Rust (DRM KMS)",
+            "Kotlin & Android TV",
+            "Rust",
+            "Go",
             "C11 & Objective-C++",
             "WireGuard · nftables",
             "PipeWire DSP"
@@ -336,7 +348,7 @@
           "icon": "compass",
           "summary": "Flujos asistidos con agentes de IA, campañas en búsqueda y analítica rigurosa.",
           "items": [
-            "Google Gemini API",
+            "Gemini & Live API",
             "Agentes & Prompts",
             "Google Ads Search",
             "SEO Técnico",
@@ -347,11 +359,11 @@
     },
     "about": {
       "kicker": "07 · Sobre mí",
-      "title": "Ingeniería práctica, producto y oficio",
+      "title": "Quién soy y cómo trabajo",
       "paragraphs": [
-        "Soy desarrollador Full Stack y creador de productos digitales en Entre Ríos, Argentina, con más de nueve años construyendo, desplegando y monetizando software en producción.",
-        "Hoy mi trabajo principal es Remises Next —modernizando remiserías del interior con software marca blanca y acompañamiento cercano— mientras impulso Anuncero.press como proyecto propio para medios digitales locales.",
-        "En lo personal, soy orgulloso padre de una niña y un niño pequeño. Las bases sólidas de la programación tradicional apalancadas con IA moderna y aprendizaje continuo transformaron mi forma de crear — siempre agradecido con los amigos programadores y colegas con los que comparto este camino."
+        "Soy Full Stack Developer con enfoque en IA y creador de productos digitales en Argentina, con más de 9 años construyendo, desplegando y monetizando software en producción.",
+        "Hoy mi trabajo principal es Remises Next (remisesnext.com), donde modernizo remiserías tradicionales con telemetría GPS, apps propias y base digital respetando su cultura diaria. En mi tiempo libre impulso Anuncero.press para medios digitales, junto a otros productos con IA y herramientas open-source.",
+        "En lo personal, soy argentino y orgulloso padre de una niña y un niño pequeño. Combinar bases sólidas de programación tradicional con inteligencia artificial moderna y aprendizaje continuo transformó mi forma de crear — siempre agradecido con los amigos programadores y colegas con los que comparto este camino."
       ],
       "highlights": [
         { "value": "+10 años", "label": "Operando portales, servidores e infraestructura propia" },
@@ -359,11 +371,11 @@
         { "value": "+2.000", "label": "Descargas de extensiones propias en Chrome Web Store" }
       ],
       "availabilityLabel": "Cómo podemos trabajar",
-      "availabilityValue": "Implementaciones de Remises Next en marca blanca, desarrollo de productos digitales y arquitectura full stack enfocada en resultados medibles."
+      "availabilityValue": "Modernización de remiserías con Remises Next (remisesnext.com), publicidad directa para medios con Anuncero.press o desarrollos full stack e IA a medida."
     },
     "contact": {
       "title": "Hablemos de tu próximo proyecto",
-      "subtitle": "Ya sea para modernizar una flota con Remises Next, sumar tu medio a Anuncero o conversar sobre un desarrollo a medida, escribime sin compromiso.",
+      "subtitle": "Si querés modernizar tu remisería con Remises Next, sumar tu medio a Anuncero.press o conversar sobre un producto digital a medida, escribime sin compromiso.",
       "primaryCta": {
         "label": "Escribir por email",
         "href": "mailto:mylnzon58@gmail.com",
