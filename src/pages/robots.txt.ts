@@ -1,8 +1,8 @@
 import type { APIRoute } from 'astro';
-import { toAbsoluteUrl } from '@/lib/urls';
+import { FALLBACK_ORIGIN, toAbsoluteUrl } from '@/lib/urls';
 
 export const GET: APIRoute = ({ site }) => {
-  const sitemapUrl = toAbsoluteUrl('/sitemap-index.xml', site, 'https://juan-monzon.mylnzon58.workers.dev');
+  const sitemapUrl = toAbsoluteUrl('/sitemap-index.xml', site, FALLBACK_ORIGIN);
   const body = `User-agent: *\nAllow: /\n\nSitemap: ${sitemapUrl}\n`;
 
   return new Response(body, {
@@ -11,4 +11,3 @@ export const GET: APIRoute = ({ site }) => {
     },
   });
 };
-

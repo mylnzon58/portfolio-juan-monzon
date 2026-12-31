@@ -1,4 +1,4 @@
-import { toAbsoluteUrl } from './urls';
+import { FALLBACK_ORIGIN, toAbsoluteUrl } from './urls';
 
 export interface PersonSchemaInput {
   name: string;
@@ -19,8 +19,6 @@ export interface PageSeoInput {
   pathname: string;
   site: URL | undefined;
 }
-
-const FALLBACK_ORIGIN = 'https://juan-monzon.mylnzon58.workers.dev';
 
 /**
  * Genera URLs canónicas y metadatos Open Graph consistentes con el base path activo.
