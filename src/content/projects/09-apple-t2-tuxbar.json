@@ -1,0 +1,26 @@
+{
+  "order": 9,
+  "indexLabel": "04",
+  "track": "opensource",
+  "layoutVariant": "half",
+  "title": "Apple T2 Suite & TuxBar",
+  "category": "Sistemas & Hardware · Open Source",
+  "metric": "-19.7 °C · +17.7% GFLOPs",
+  "summary": "Suite de bajo nivel para MacBook Pro 16\" A2141 en macOS y Linux: control térmico Ring-0, DSP de 6 canales y Touch Bar dinámica en Rust.",
+  "outcome": "Redujo carga sostenida de 99 °C a 79.3 °C (+17.7% GFLOPs/s) en macOS, -30 °C en Ubuntu y widgets sobre DRM KMS.",
+  "stack": [
+    "Rust",
+    "C",
+    "Objective-C++",
+    "DRM KMS",
+    "PipeWire"
+  ],
+  "image": "../../assets/images/project-t2-monitor.png",
+  "imageAlt": "Aplicación nativa A2141 Monitor mostrando temperaturas por núcleo, consumo en Watts y curvas de turbinas en macOS",
+  "mediaTone": "dark",
+  "links": {
+    "demo": "https://mylnzon58.github.io/a2141-macos-thermal-monitor/",
+    "repo": "https://github.com/mylnzon58/tuxbar"
+  },
+  "accentTone": "amber"
+}

@@ -1,0 +1,26 @@
+{
+  "order": 7,
+  "indexLabel": "02",
+  "track": "opensource",
+  "layoutVariant": "half",
+  "title": "WirePulse",
+  "category": "Redes & Kernel · Open Source",
+  "metric": "108 KB · C11 puro",
+  "summary": "Cliente WireGuard nativo para Linux y Windows con Kill-Switch en kernel (nftables / WFP) e interfaz Claro y OLED puro sin dependencias pesadas.",
+  "outcome": "Habla directo con el módulo WireGuard del kernel vía Netlink y wireguard-nt importando perfiles .conf estándar.",
+  "stack": [
+    "C11",
+    "WireGuard Netlink",
+    "nftables",
+    "WFP Windows",
+    "Linux"
+  ],
+  "image": "../../assets/images/project-wirepulse.jpg",
+  "imageAlt": "Interfaz nativa del cliente WireGuard WirePulse con Kill-Switch en kernel y métricas de túnel",
+  "mediaTone": "dark",
+  "links": {
+    "demo": "https://mylnzon58.github.io/wirepulse/",
+    "repo": "https://github.com/mylnzon58/wirepulse"
+  },
+  "accentTone": "emerald"
+}

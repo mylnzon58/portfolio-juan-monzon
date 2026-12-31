@@ -1,0 +1,24 @@
+{
+  "order": 3,
+  "indexLabel": "02",
+  "track": "saas",
+  "layoutVariant": "half",
+  "title": "CheYa AI",
+  "category": "SaaS & Android · IA Aplicada",
+  "metric": "Resumen en 8 s",
+  "summary": "Asistente de WhatsApp que sintetiza notas de voz largas en segundos, lee en manos libres y agenda turnos en Google Calendar con un toque.",
+  "outcome": "Arquitectura efímera Zero-Knowledge sobre Cloudflare Workers y D1 sin guardar audios ni conversaciones.",
+  "stack": [
+    "Android Nativo",
+    "Cloudflare Workers",
+    "Cloudflare D1",
+    "Edge AI"
+  ],
+  "image": "../../assets/images/project-cheya.png",
+  "imageAlt": "Vista del producto CheYa AI resumiendo audios largos de WhatsApp y agendando en Google Calendar",
+  "mediaTone": "light",
+  "links": {
+    "demo": "https://cheya-app.pages.dev"
+  },
+  "accentTone": "emerald"
+}

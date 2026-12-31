@@ -1,0 +1,31 @@
+{
+  "order": 2,
+  "indexLabel": "01",
+  "track": "saas",
+  "layoutVariant": "featured",
+  "roleBadge": "Proyecto propio principal",
+  "title": "Anuncero.press",
+  "category": "AdTech Self-Serve · B2B",
+  "metric": "0% comisión · Live",
+  "summary": "Infraestructura publicitaria de autoservicio para que diarios digitales y medios locales vendan espacios publicitarios de forma directa, simple y sin depender de idas y vueltas por WhatsApp.",
+  "outcome": "Cada anunciante elige espacio, sube su pieza, paga directo al medio y el anuncio se publica automáticamente bajo el control editorial del propietario.",
+  "highlights": [
+    "El medio define sus tarifas y recibe el 100% del pago directo en su cuenta.",
+    "Flujo de compra simple pensado para comercios locales sin perfil técnico.",
+    "Captador automático de leads cuando hay espacios publicitarios disponibles."
+  ],
+  "stack": [
+    "Next.js",
+    "TypeScript",
+    "PostgreSQL",
+    "Pagos Directos",
+    "UX de Conversión"
+  ],
+  "image": "../../assets/images/project-anuncero.webp",
+  "imageAlt": "Interfaz de Anuncero.press mostrando selector de bloques publicitarios, 0% comisión y publicación directa para medios",
+  "mediaTone": "light",
+  "links": {
+    "demo": "https://www.anuncero.press/"
+  },
+  "accentTone": "blue"
+}

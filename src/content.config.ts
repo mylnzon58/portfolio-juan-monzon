@@ -50,11 +50,44 @@ const archiveItemSchema = z.object({
   privateLabel: z.string().optional(),
 });
 
-// Colección singleton con identidad, navegación, textos, archivo en producción y SEO
+const deliveredItemSchema = z.object({
+  title: z.string().min(1),
+  context: z.string().min(1),
+  status: z.string().min(1),
+  tone: z.enum(['blue', 'emerald', 'indigo', 'amber', 'cyan', 'coral']).default('blue'),
+  isPrivate: z.boolean().default(true),
+  summary: z.string().min(1),
+  stack: z.array(z.string().min(1)).min(1),
+  href: z.string().url().optional(),
+});
+
+const uxPrincipleSchema = z.object({
+  name: z.string().min(1),
+  detail: z.string().min(1),
+});
+
 const site = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/site' }),
-  schema: ({ image }) =>
-    z.object({
+  schema: ({ image }) => {
+    const videoSceneSchema = z.object({
+      id: z.string().min(1),
+      label: z.string().min(1),
+      caption: z.string().min(1),
+      videoSrc: z.string().min(1),
+      posterImage: image(),
+      alt: z.string().min(1),
+    });
+
+    const proofCardSchema = z.object({
+      title: z.string().min(1),
+      metric: z.string().min(1),
+      tone: z.enum(['blue', 'emerald', 'indigo', 'amber', 'cyan', 'coral']),
+      summary: z.string().min(1),
+      image: image(),
+      imageAlt: z.string().min(1),
+    });
+
+    return z.object({
       meta: z.object({
         lang: z.string().default('es-AR'),
         title: z.string().min(1),
@@ -79,6 +112,8 @@ const site = defineCollection({
       }),
       hero: z.object({
         locationLine: z.string().min(1),
+        focusPillLabel: z.string().min(1),
+        focusPillDetail: z.string().min(1),
         fullName: z.string().min(1),
         roleLine: z.string().min(1),
         thesis: z.string().min(1),
@@ -93,25 +128,62 @@ const site = defineCollection({
           z.object({
             value: z.string().min(1),
             label: z.string().min(1),
+            tone: z.enum(['blue', 'emerald', 'indigo', 'coral']).default('blue'),
+            liveMetric: z.enum(['gravoz-downloads']).optional(),
           }),
         ),
       }),
       sections: z.object({
-        projects: z.object({
+        mainWork: z.object({
+          kicker: z.string().min(1),
           title: z.string().min(1),
           subtitle: z.string().min(1),
-          demoLabel: z.string().min(1),
-          repoLabel: z.string().min(1),
-          storeLabel: z.string().min(1),
+          caseTitle: z.string().min(1),
+          caseBody: z.string().min(1),
+          modelTitle: z.string().min(1),
+          modelBody: z.string().min(1),
+          ctaLabel: z.string().min(1),
+          videoScenes: z.array(videoSceneSchema).min(1),
+        }),
+        saas: z.object({
+          kicker: z.string().min(1),
+          title: z.string().min(1),
+          subtitle: z.string().min(1),
+        }),
+        delivered: z.object({
+          kicker: z.string().min(1),
+          title: z.string().min(1),
+          subtitle: z.string().min(1),
+          items: z.array(deliveredItemSchema).min(1),
+        }),
+        opensource: z.object({
+          kicker: z.string().min(1),
+          title: z.string().min(1),
+          subtitle: z.string().min(1),
           archiveTitle: z.string().min(1),
           archiveItems: z.array(archiveItemSchema).min(1),
         }),
+        craft: z.object({
+          kicker: z.string().min(1),
+          title: z.string().min(1),
+          subtitle: z.string().min(1),
+          principlesTitle: z.string().min(1),
+          principles: z.array(uxPrincipleSchema).min(1),
+          proofs: z.array(proofCardSchema).min(1),
+        }),
+        labels: z.object({
+          demoLabel: z.string().min(1),
+          repoLabel: z.string().min(1),
+          storeLabel: z.string().min(1),
+        }),
         stack: z.object({
+          kicker: z.string().min(1),
           title: z.string().min(1),
           subtitle: z.string().min(1),
           groups: z.array(stackGroupSchema).min(1),
         }),
         about: z.object({
+          kicker: z.string().min(1),
           title: z.string().min(1),
           paragraphs: z.array(z.string().min(1)).min(1).max(4),
           highlights: z.array(highlightSchema).min(1),
@@ -130,29 +202,30 @@ const site = defineCollection({
         }),
       }),
       socials: z.array(socialLinkSchema).min(1),
-    }),
+    });
+  },
 });
 
-// Colección de los 6 proyectos principales en producción y código abierto
 const projects = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/projects' }),
   schema: ({ image }) =>
     z.object({
       order: z.number().int().min(1),
       indexLabel: z.string().min(1),
-      layoutVariant: z.enum(['featured', 'wide', 'compact', 'featured-reverse']),
+      track: z.enum(['main-work', 'saas', 'opensource']),
+      accentTone: z.enum(['blue', 'emerald', 'indigo', 'amber', 'cyan', 'coral']).default('blue'),
+      layoutVariant: z.enum(['featured', 'wide', 'compact', 'featured-reverse', 'half']),
+      roleBadge: z.string().optional(),
       title: z.string().min(1),
       category: z.string().min(1),
       metric: z.string().min(1),
       summary: z.string().min(1),
       outcome: z.string().min(1),
+      highlights: z.array(z.string().min(1)).optional(),
       stack: z.array(z.string().min(1)).min(1),
       image: image(),
       imageAlt: z.string().min(1),
       mediaTone: z.enum(['light', 'dark']).optional().default('dark'),
-      mediaPosition: z.enum(['top', 'center']).optional().default('center'),
-      mediaFit: z.enum(['cover', 'contain']).optional().default('cover'),
-      mediaAspect: z.enum(['16/9', '16/10']).optional().default('16/10'),
       links: z.object({
         demo: z.string().url().optional(),
         repo: z.string().url().optional(),

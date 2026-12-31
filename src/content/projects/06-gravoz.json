@@ -1,0 +1,26 @@
+{
+  "order": 6,
+  "indexLabel": "01",
+  "track": "opensource",
+  "layoutVariant": "half",
+  "title": "Gravoz AI",
+  "category": "DevTools · Open Source",
+  "metric": "+2.400 descargas",
+  "summary": "Asistente de voz nativo para Google Antigravity IDE con 8 voces de Google Gemini en tres niveles de profundidad (Al grano, Normal y Técnico).",
+  "outcome": "Superó las 2.400 descargas (5.0★) en Open VSX Store narrando planes y código con contexto del proyecto activo.",
+  "stack": [
+    "TypeScript",
+    "VS Code API",
+    "Google Gemini TTS",
+    "Node.js"
+  ],
+  "image": "../../assets/images/project-gravoz.jpg",
+  "imageAlt": "Interfaz real de la extensión Gravoz AI reproduciendo resúmenes hablados en Google Antigravity IDE",
+  "mediaTone": "dark",
+  "links": {
+    "demo": "https://mylnzon58.github.io/gravoz/",
+    "store": "https://open-vsx.org/extension/mylnzon58/gravoz",
+    "repo": "https://github.com/mylnzon58/gravoz"
+  },
+  "accentTone": "indigo"
+}

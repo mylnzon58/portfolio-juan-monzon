@@ -1,0 +1,32 @@
+{
+  "order": 1,
+  "indexLabel": "01",
+  "track": "main-work",
+  "layoutVariant": "featured",
+  "roleBadge": "Foco diario · Producción",
+  "title": "Remises Next",
+  "category": "Plataforma Marca Blanca",
+  "metric": "+90 vehículos activos",
+  "summary": "Plataforma de gestión en marca blanca para remiserías del interior argentino. Moderniza el despacho, las tarifas y el control diario sin cambiar la forma en que trabajan operadoras, choferes y dueños.",
+  "outcome": "En operación diaria en Remises Norte (Villaguay, Entre Ríos), la flota más grande de la ciudad.",
+  "highlights": [
+    "Despacho en tiempo real unificando teléfono, WhatsApp y app en una sola pantalla.",
+    "Tiquetera digital que sigue funcionando incluso ante cortes de señal.",
+    "Actualización masiva de tarifas por GPS y controles antifraude.",
+    "Portal privado para dueños de flota con panel estadístico y apps Android para choferes."
+  ],
+  "stack": [
+    "Tiempo Real",
+    "Apps Android",
+    "GPS & Tarifas",
+    "Offline-First",
+    "Marca Blanca"
+  ],
+  "image": "../../assets/images/project-remises.webp",
+  "imageAlt": "Flota de vehículos operando de noche con el sistema de gestión en tiempo real Remises Next",
+  "mediaTone": "dark",
+  "links": {
+    "demo": "https://remisesnext.com/"
+  },
+  "accentTone": "emerald"
+}

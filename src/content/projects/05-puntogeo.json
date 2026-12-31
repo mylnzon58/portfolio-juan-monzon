@@ -1,0 +1,25 @@
+{
+  "order": 5,
+  "indexLabel": "04",
+  "track": "saas",
+  "layoutVariant": "featured-reverse",
+  "title": "PuntoGeo.com",
+  "category": "SaaS Multi-tenant · Geolocalización",
+  "metric": "+17K conversiones",
+  "summary": "Plataforma multi-tenant de localización GPS vía SMS pensada para asistencia y tranquilidad familiar en ruta, con consentimiento bilateral y trazabilidad legal.",
+  "outcome": "Opera sobre créditos prepagos simples con campañas propias en Google Search que acumularon miles de conversiones reales.",
+  "stack": [
+    "Next.js",
+    "Supabase",
+    "SMS & GPS",
+    "Docker",
+    "Google Search Ads"
+  ],
+  "image": "../../assets/images/project-puntogeo.webp",
+  "imageAlt": "Presentación oficial de la plataforma multi-tenant de geolocalización PuntoGeo.com",
+  "mediaTone": "dark",
+  "links": {
+    "demo": "https://www.puntogeo.com/"
+  },
+  "accentTone": "cyan"
+}

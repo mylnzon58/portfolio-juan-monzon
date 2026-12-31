@@ -1,0 +1,24 @@
+{
+  "order": 4,
+  "indexLabel": "03",
+  "track": "saas",
+  "layoutVariant": "half",
+  "title": "ComercioCentral.online",
+  "category": "SaaS Multi-tenant · Marketplace",
+  "metric": "Multi-tenant · Live",
+  "summary": "Plataforma en producción para comercios locales con catálogos propios, pedidos directos, planes de suscripción y vidriera compartida.",
+  "outcome": "Separación estricta de datos por comercio mediante PostgreSQL RLS y despliegue serverless escalable.",
+  "stack": [
+    "Next.js",
+    "React",
+    "Supabase RLS",
+    "PostgreSQL"
+  ],
+  "image": "../../assets/images/project-comerciocentral.png",
+  "imageAlt": "Interfaz pública en producción del marketplace local ComercioCentral.online",
+  "mediaTone": "dark",
+  "links": {
+    "demo": "https://www.comerciocentral.online/"
+  },
+  "accentTone": "coral"
+}
