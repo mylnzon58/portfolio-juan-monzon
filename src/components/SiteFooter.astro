@@ -9,7 +9,7 @@ import {
   Heart,
   HeartHandshake,
   Mail,
-  Shell,
+  Route,
   Wallet,
 } from '@lucide/astro';
 import { withBase } from '@/lib/urls';
@@ -66,35 +66,35 @@ const {
 
 const primarySocials = socials.filter((item) => item.group === 'primary');
 const supportSocials = socials.filter((item) => item.group === 'support');
-const nightOceanVideo = withBase('/videos/ocean-shore-night.mp4');
-const nightOceanPoster = withBase('/videos/ocean-shore-night.webp');
+const nightTrafficVideo = withBase('/videos/remises-flota.mp4');
+const nightTrafficPoster = withBase('/videos/remises-flota.webp');
 ---
 
-<!-- Footer cinematográfico nocturno con mar real tranquilo de fondo y control acústico de caracol -->
+<!-- Footer nocturno translúcido con movimiento real de vehículos en ciudad y sonido de ruta -->
 <footer
   id="contacto"
-  data-ocean-seam
+  data-road-seam
   class="cinema-band relative overflow-hidden pt-14 pb-[max(4rem,calc(2rem+env(safe-area-inset-bottom,0px)))] lg:pt-20 lg:pb-[max(5rem,calc(2rem+env(safe-area-inset-bottom,0px)))]"
 >
-  <!-- Olas nocturnas reales en calma respirando suavemente detrás de la noche -->
+  <!-- Tráfico nocturno real circulando de fondo con mayor translucidez -->
   <video
-    data-ocean-video
+    data-road-video
     muted
     loop
     playsinline
     preload="metadata"
-    poster={nightOceanPoster}
+    poster={nightTrafficPoster}
     aria-hidden="true"
-    class="pointer-events-none absolute inset-0 h-full w-full object-cover object-top opacity-40"
+    class="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-55"
   >
-    <source src={nightOceanVideo} type="video/mp4" />
+    <source src={nightTrafficVideo} type="video/mp4" />
   </video>
 
-  <!-- Velo nocturno profundo para garantizar contraste AAA (>10:1) en todo texto y enlace -->
+  <!-- Velo translúcido equilibrado: deja ver el movimiento de autos manteniendo contraste AAA en texto -->
   <div
     aria-hidden="true"
     class="pointer-events-none absolute inset-0"
-    style="background: linear-gradient(180deg, rgba(7, 11, 20, 0.90) 0%, rgba(7, 11, 20, 0.64) 44%, rgba(4, 8, 16, 0.92) 100%);"
+    style="background: linear-gradient(180deg, rgba(7, 11, 20, 0.78) 0%, rgba(7, 11, 20, 0.48) 46%, rgba(4, 8, 16, 0.82) 100%);"
   ></div>
 
   <div class="container-atelier relative z-10">
@@ -104,20 +104,20 @@ const nightOceanPoster = withBase('/videos/ocean-shore-night.webp');
         <p class="type-lead text-[#CBD5E1]">{subtitle}</p>
       </div>
 
-      <!-- Invitación serena al sonido de olas con resonancia de caracol -->
+      <!-- Control acústico de autos pasando por ruta -->
       <button
         type="button"
-        data-ocean-audio-toggle
-        data-audio-label-off="Escuchar las olas · Efecto caracol"
-        data-audio-label-on="Sonido de olas activo · Silenciar"
+        data-road-audio-toggle
+        data-audio-label-off="Escuchar ruta · Autos pasando"
+        data-audio-label-on="Sonido de ruta activo · Silenciar"
         aria-pressed="false"
-        aria-label="Activar sonido tranquilo de olas efecto caracol"
-        title="Activar sonido tranquilo de olas efecto caracol"
-        class="cinema-ocean-pill shrink-0 self-start lg:self-end"
+        aria-label="Activar sonido ambiente de autos pasando por ruta"
+        title="Activar sonido ambiente de autos pasando por ruta"
+        class="cinema-road-pill shrink-0 self-start lg:self-end"
       >
-        <Shell size={16} stroke-width={1.9} class="shrink-0 text-[#7DD3FC]" aria-hidden="true" />
-        <span data-ocean-audio-text>Escuchar las olas · Efecto caracol</span>
-        <span class="ocean-bars" aria-hidden="true">
+        <Route size={16} stroke-width={1.9} class="shrink-0 text-[#34D399]" aria-hidden="true" />
+        <span data-road-audio-text>Escuchar ruta · Autos pasando</span>
+        <span class="audio-bars" aria-hidden="true">
           <span></span><span></span><span></span>
         </span>
       </button>

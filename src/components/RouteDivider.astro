@@ -1,0 +1,128 @@
+---
+import { withBase } from '@/lib/urls';
+
+interface Props {
+  flip?: boolean;
+  topBg?: string;
+  bottomBg?: string;
+  variant?: 'route' | 'telemetry' | 'traffic' | 'driving' | 'cabin';
+  class?: string;
+}
+
+const {
+  flip = false,
+  topBg = 'var(--bg-hero)',
+  bottomBg = 'var(--bg)',
+  variant = 'route',
+  class: className = '',
+} = Astro.props;
+
+const mediaMap: Record<
+  NonNullable<Props['variant']>,
+  { video: string; poster: string; position: string; opacity: string; veil: string }
+> = {
+  route: {
+    video: '/videos/ruta-autos.mp4',
+    poster: '/videos/ruta-autos.webp',
+    position: 'object-center',
+    opacity: 'opacity-90',
+    veil: 'bg-gradient-to-b from-[#06101E]/14 via-transparent to-[#06101E]/22',
+  },
+  telemetry: {
+    video: '/videos/gps-telemetry.mp4',
+    poster: '/videos/gps-telemetry.webp',
+    position: 'object-center',
+    opacity: 'opacity-95',
+    veil: 'bg-gradient-to-b from-[#051120]/10 via-transparent to-[#051120]/16',
+  },
+  traffic: {
+    video: '/videos/remises-flota.mp4',
+    poster: '/videos/remises-flota.webp',
+    position: 'object-center',
+    opacity: 'opacity-90',
+    veil: 'bg-gradient-to-b from-[#050C18]/12 via-transparent to-[#050C18]/20',
+  },
+  driving: {
+    video: '/videos/remises-ejecutivo.mp4',
+    poster: '/videos/remises-ejecutivo.webp',
+    position: 'object-center',
+    opacity: 'opacity-85',
+    veil: 'bg-gradient-to-b from-[#0B111C]/12 via-transparent to-[#0B111C]/18',
+  },
+  cabin: {
+    video: '/videos/remises-cabina.mp4',
+    poster: '/videos/remises-cabina.webp',
+    position: 'object-[50%_28%]',
+    opacity: 'opacity-85',
+    veil: 'bg-gradient-to-b from-[#0B111C]/12 via-transparent to-[#0B111C]/18',
+  },
+};
+
+const activeMedia = mediaMap[variant];
+const videoSrc = withBase(activeMedia.video);
+const posterSrc = withBase(activeMedia.poster);
+---
+
+<div
+  data-road-seam
+  class={`road-seam relative -my-px h-48 w-full overflow-hidden leading-none select-none sm:h-60 lg:h-72 ${className}`}
+  style={`background-color: ${topBg};`}
+  aria-hidden="true"
+>
+  <!-- Video real de movilidad, autos en ruta o telemetría GPS visible con mayor apertura -->
+  <video
+    data-road-video
+    muted
+    loop
+    playsinline
+    preload="metadata"
+    poster={posterSrc}
+    class={`pointer-events-none absolute inset-0 h-full w-full object-cover ${activeMedia.position} ${activeMedia.opacity} ${
+      flip && variant !== 'telemetry' ? '-scale-x-100' : ''
+    }`}
+  >
+    <source src={videoSrc} type="video/mp4" />
+  </video>
+
+  <!-- Velo translúcido suave: deja lucir el video integrándolo a las secciones superior e inferior -->
+  <div class={`pointer-events-none absolute inset-0 ${activeMedia.veil}`}></div>
+
+  <!-- Máscara orgánica estilizada (~70% de ventana abierta para que el video se aprecie completo) -->
+  <svg
+    viewBox="0 0 1440 200"
+    preserveAspectRatio="none"
+    class={`pointer-events-none relative z-10 block h-full w-full ${flip ? '-scale-x-100' : ''}`}
+  >
+    <!-- Labio superior fino fundido con topBg -->
+    <path
+      d="M0,-2 L1440,-2 L1440,34 C1180,6 920,44 680,24 C420,4 200,38 0,18 Z"
+      fill={topBg}
+    />
+    <path
+      d="M0,18 C200,38 420,4 680,24 C920,44 1180,6 1440,34"
+      fill="none"
+      stroke="rgba(255, 255, 255, 0.24)"
+      stroke-width="1.25"
+    />
+
+    <!-- Banda secundaria translúcida con parallax horizontal suave -->
+    <path
+      data-wave-back
+      d="M0,164 C260,138 540,182 840,158 C1120,136 1290,172 1440,154 L1440,202 L0,202 Z"
+      fill={bottomBg}
+      fill-opacity="0.22"
+    />
+
+    <!-- Labio inferior fino fundido con bottomBg -->
+    <path
+      d="M0,176 C260,154 540,192 840,170 C1120,150 1290,184 1440,166 L1440,202 L0,202 Z"
+      fill={bottomBg}
+    />
+    <path
+      d="M0,176 C260,154 540,192 840,170 C1120,150 1290,184 1440,166"
+      fill="none"
+      stroke="rgba(255, 255, 255, 0.22)"
+      stroke-width="1.25"
+    />
+  </svg>
+</div>

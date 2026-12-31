@@ -1,13 +1,13 @@
 import { initLiveMetrics } from './liveMetrics';
 import {
-  setOceanPresence,
-  subscribeOceanAudio,
-  toggleOceanAudio,
-} from './oceanAudio';
+  setRoadPresence,
+  subscribeRoadAudio,
+  toggleRoadAudio,
+} from './roadAudio';
 
 let showcaseCleanup: (() => void) | null = null;
-let oceanMediaCleanup: (() => void) | null = null;
-let oceanAudioCleanup: (() => void) | null = null;
+let roadMediaCleanup: (() => void) | null = null;
+let roadAudioCleanup: (() => void) | null = null;
 
 function initSpotlightsAndTilt() {
   if (
@@ -181,13 +181,13 @@ function initRemisesShowcase() {
 }
 
 /**
- * Reproduce únicamente los videos de olas visibles en pantalla y pausa fuera de vista o con reduced-motion.
+ * Reproduce únicamente los videos de ruta/GPS visibles en pantalla y pausa fuera de vista o con reduced-motion.
  */
-function initOceanVideos() {
-  oceanMediaCleanup?.();
-  oceanMediaCleanup = null;
+function initRoadVideos() {
+  roadMediaCleanup?.();
+  roadMediaCleanup = null;
 
-  const videos = Array.from(document.querySelectorAll<HTMLVideoElement>('[data-ocean-video]'));
+  const videos = Array.from(document.querySelectorAll<HTMLVideoElement>('[data-road-video]'));
   if (videos.length === 0) return;
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -217,7 +217,7 @@ function initOceanVideos() {
       });
       syncAll();
     },
-    { rootMargin: '220px 0px' },
+    { rootMargin: '240px 0px' },
   );
 
   videos.forEach((vid) => observer.observe(vid));
@@ -225,7 +225,7 @@ function initOceanVideos() {
   const onVis = () => syncAll();
   document.addEventListener('visibilitychange', onVis);
 
-  oceanMediaCleanup = () => {
+  roadMediaCleanup = () => {
     observer.disconnect();
     document.removeEventListener('visibilitychange', onVis);
     videos.forEach((vid) => vid.pause());
@@ -233,35 +233,35 @@ function initOceanVideos() {
 }
 
 /**
- * Conecta los botones de sonido de olas (header + footer) y modula cercanía al cruzar los cortes de mar.
+ * Conecta los botones de sonido de ruta (header + footer) y modula cercanía al cruzar los cortes de video.
  */
-function initOceanAudioControls() {
-  oceanAudioCleanup?.();
-  oceanAudioCleanup = null;
+function initRoadAudioControls() {
+  roadAudioCleanup?.();
+  roadAudioCleanup = null;
 
   const buttons = Array.from(
-    document.querySelectorAll<HTMLButtonElement>('[data-ocean-audio-toggle]'),
+    document.querySelectorAll<HTMLButtonElement>('[data-road-audio-toggle]'),
   );
 
   buttons.forEach((btn) => {
-    if (btn.dataset.oceanAudioBound === 'true') return;
-    btn.dataset.oceanAudioBound = 'true';
+    if (btn.dataset.roadAudioBound === 'true') return;
+    btn.dataset.roadAudioBound = 'true';
     btn.addEventListener('click', () => {
-      void toggleOceanAudio();
+      void toggleRoadAudio();
     });
   });
 
-  const unsubscribe = subscribeOceanAudio((isActive) => {
+  const unsubscribe = subscribeRoadAudio((isActive) => {
     buttons.forEach((btn) => {
       btn.setAttribute('aria-pressed', String(isActive));
       btn.classList.toggle('is-active', isActive);
       const nextAria = isActive
-        ? 'Silenciar sonido de olas efecto caracol'
-        : 'Activar sonido tranquilo de olas efecto caracol';
+        ? 'Silenciar sonido ambiente de autos pasando por ruta'
+        : 'Activar sonido ambiente de autos pasando por ruta';
       btn.setAttribute('aria-label', nextAria);
       btn.setAttribute('title', nextAria);
 
-      const textEl = btn.querySelector<HTMLElement>('[data-ocean-audio-text]');
+      const textEl = btn.querySelector<HTMLElement>('[data-road-audio-text]');
       if (textEl) {
         const label = isActive ? btn.dataset.audioLabelOn : btn.dataset.audioLabelOff;
         if (label) textEl.textContent = label;
@@ -269,7 +269,7 @@ function initOceanAudioControls() {
     });
   });
 
-  const seams = Array.from(document.querySelectorAll<HTMLElement>('[data-ocean-seam]'));
+  const seams = Array.from(document.querySelectorAll<HTMLElement>('[data-road-seam]'));
   const ratios = new Map<Element, number>();
 
   const seamObserver = new IntersectionObserver(
@@ -281,14 +281,14 @@ function initOceanAudioControls() {
       ratios.forEach((r) => {
         if (r > maxRatio) maxRatio = r;
       });
-      setOceanPresence(Math.min(1, maxRatio * 1.4));
+      setRoadPresence(Math.min(1, maxRatio * 1.4));
     },
     { threshold: [0, 0.15, 0.35, 0.6, 0.9] },
   );
 
   seams.forEach((seam) => seamObserver.observe(seam));
 
-  oceanAudioCleanup = () => {
+  roadAudioCleanup = () => {
     unsubscribe();
     seamObserver.disconnect();
   };
@@ -325,8 +325,8 @@ function initLightbox() {
 export function initPageInteractions() {
   initSpotlightsAndTilt();
   initRemisesShowcase();
-  initOceanVideos();
-  initOceanAudioControls();
+  initRoadVideos();
+  initRoadAudioControls();
   initLiveMetrics();
   initLightbox();
 }
@@ -334,8 +334,8 @@ export function initPageInteractions() {
 export function cleanupPageInteractions() {
   showcaseCleanup?.();
   showcaseCleanup = null;
-  oceanMediaCleanup?.();
-  oceanMediaCleanup = null;
-  oceanAudioCleanup?.();
-  oceanAudioCleanup = null;
+  roadMediaCleanup?.();
+  roadMediaCleanup = null;
+  roadAudioCleanup?.();
+  roadAudioCleanup = null;
 }

@@ -1,5 +1,5 @@
 ---
-import { ArrowUpRight, Moon, Shell, Sun } from '@lucide/astro';
+import { ArrowUpRight, Moon, Route, Sun } from '@lucide/astro';
 
 interface NavItem {
   label: string;
@@ -56,17 +56,17 @@ const { monogram, brandName, nav, cta, primaryNavLabel } = Astro.props;
 
         <button
           type="button"
-          data-ocean-audio-toggle
-          data-audio-label-off="Olas"
-          data-audio-label-on="Olas"
-          class="ocean-toggle shrink-0"
+          data-road-audio-toggle
+          data-audio-label-off="Ruta"
+          data-audio-label-on="Ruta"
+          class="road-toggle shrink-0"
           aria-pressed="false"
-          aria-label="Activar sonido tranquilo de olas efecto caracol"
-          title="Sonido de olas · efecto caracol"
+          aria-label="Activar sonido ambiente de autos pasando por ruta"
+          title="Sonido de ruta · Autos pasando"
         >
-          <Shell size={15} stroke-width={1.9} class="shrink-0" aria-hidden="true" />
-          <span data-ocean-audio-text class="hidden lg:inline">Olas</span>
-          <span class="ocean-bars" aria-hidden="true">
+          <Route size={15} stroke-width={1.9} class="shrink-0" aria-hidden="true" />
+          <span data-road-audio-text class="hidden lg:inline">Ruta</span>
+          <span class="audio-bars" aria-hidden="true">
             <span></span><span></span><span></span>
           </span>
         </button>

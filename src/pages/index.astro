@@ -10,7 +10,7 @@ import ProjectsSection from '@/components/ProjectsSection.astro';
 import SiteFooter from '@/components/SiteFooter.astro';
 import SiteHeader from '@/components/SiteHeader.astro';
 import StackSection from '@/components/StackSection.astro';
-import WaveDivider from '@/components/WaveDivider.astro';
+import RouteDivider from '@/components/RouteDivider.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 
 const profileEntry = await getEntry('site', 'profile');
@@ -87,7 +87,7 @@ const knowsAbout = profile.sections.stack.groups.flatMap((group) => group.items)
       project={mainWorkProject}
     />
 
-    <WaveDivider topBg="var(--bg-cinema)" bottomBg="var(--bg)" variant="day" flip />
+    <RouteDivider topBg="var(--bg-cinema)" bottomBg="var(--bg)" variant="telemetry" />
 
     <!-- 02 · PRODUCTOS PROPIOS & SAAS (ANUNCERO PROTAGONISTA) -->
     <ProjectsSection
@@ -99,7 +99,7 @@ const knowsAbout = profile.sections.stack.groups.flatMap((group) => group.items)
       projects={saasProjects}
     />
 
-    <WaveDivider topBg="var(--bg)" bottomBg="var(--bg-warm)" variant="shore" />
+    <RouteDivider topBg="var(--bg)" bottomBg="var(--bg-warm)" variant="driving" />
 
     <!-- 03 · ENTREGAS A MEDIDA & CÓDIGO CERRADO (ARENA CÁLIDA) -->
     <DeliveredSection
@@ -109,7 +109,7 @@ const knowsAbout = profile.sections.stack.groups.flatMap((group) => group.items)
       items={profile.sections.delivered.items}
     />
 
-    <WaveDivider topBg="var(--bg-warm)" bottomBg="var(--bg)" variant="day" flip />
+    <RouteDivider topBg="var(--bg-warm)" bottomBg="var(--bg)" variant="cabin" flip />
 
     <!-- 04 · OPEN SOURCE & SOLUCIONES PUNTUALES -->
     <ProjectsSection
@@ -159,7 +159,7 @@ const knowsAbout = profile.sections.stack.groups.flatMap((group) => group.items)
     />
   </main>
 
-  <WaveDivider topBg="var(--bg)" bottomBg="var(--bg-cinema)" variant="night" />
+  <RouteDivider topBg="var(--bg)" bottomBg="var(--bg-cinema)" variant="telemetry" flip />
 
   <SiteFooter
     title={profile.sections.contact.title}
