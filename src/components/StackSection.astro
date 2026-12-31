@@ -11,17 +11,18 @@ interface StackGroup {
 }
 
 interface Props {
+  kicker?: string;
   title: string;
   subtitle: string;
   groups: StackGroup[];
 }
 
-const { title, subtitle, groups } = Astro.props;
+const { kicker, title, subtitle, groups } = Astro.props;
 ---
 
 <section id="stack" class="py-16 lg:py-24">
   <div class="container-atelier">
-    <SectionHeader title={title} subtitle={subtitle} />
+    <SectionHeader kicker={kicker} title={title} subtitle={subtitle} />
 
     <!-- Cuatro bloques cerámicos editoriales: título e icono en línea sin barras ni tiles genéricos -->
     <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">

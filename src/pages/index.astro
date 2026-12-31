@@ -1,11 +1,16 @@
 ---
 import { getCollection, getEntry } from 'astro:content';
 import AboutSection from '@/components/AboutSection.astro';
+import CraftProofSection from '@/components/CraftProofSection.astro';
+import DeliveredSection from '@/components/DeliveredSection.astro';
 import HeroSection from '@/components/HeroSection.astro';
+import MainWorkSection from '@/components/MainWorkSection.astro';
+import MediaLightbox from '@/components/MediaLightbox.astro';
 import ProjectsSection from '@/components/ProjectsSection.astro';
 import SiteFooter from '@/components/SiteFooter.astro';
 import SiteHeader from '@/components/SiteHeader.astro';
 import StackSection from '@/components/StackSection.astro';
+import WaveDivider from '@/components/WaveDivider.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 
 const profileEntry = await getEntry('site', 'profile');
@@ -14,9 +19,16 @@ if (!profileEntry) {
 }
 
 const profile = profileEntry.data;
-const projects = (await getCollection('projects')).sort(
+const allProjects = (await getCollection('projects')).sort(
   (a, b) => a.data.order - b.data.order,
 );
+
+const mainWorkProject = allProjects.find((p) => p.data.track === 'main-work');
+if (!mainWorkProject) {
+  throw new Error('No se encontró el proyecto de trabajo principal (track: main-work)');
+}
+const saasProjects = allProjects.filter((p) => p.data.track === 'saas');
+const openSourceProjects = allProjects.filter((p) => p.data.track === 'opensource');
 
 const knowsAbout = profile.sections.stack.groups.flatMap((group) => group.items);
 ---
@@ -43,8 +55,11 @@ const knowsAbout = profile.sections.stack.groups.flatMap((group) => group.items)
   />
 
   <main id="contenido-principal">
+    <!-- HERO LUMINOSO PRISMÁTICO -> ONDA -> NOCHE REMISES NEXT -->
     <HeroSection
       locationLine={profile.hero.locationLine}
+      focusPillLabel={profile.hero.focusPillLabel}
+      focusPillDetail={profile.hero.focusPillDetail}
       fullName={profile.hero.fullName}
       roleLine={profile.hero.roleLine}
       thesis={profile.hero.thesis}
@@ -58,26 +73,84 @@ const knowsAbout = profile.sections.stack.groups.flatMap((group) => group.items)
       ledger={profile.hero.ledger}
     />
 
-    <ProjectsSection
-      title={profile.sections.projects.title}
-      subtitle={profile.sections.projects.subtitle}
-      labels={{
-        demoLabel: profile.sections.projects.demoLabel,
-        repoLabel: profile.sections.projects.repoLabel,
-        storeLabel: profile.sections.projects.storeLabel,
-      }}
-      projects={projects}
-      archiveTitle={profile.sections.projects.archiveTitle}
-      archiveItems={profile.sections.projects.archiveItems}
+    <!-- 01 · TRABAJO PRINCIPAL DIARIO (NOCTURNO CINEMATOGRÁFICO) -->
+    <MainWorkSection
+      kicker={profile.sections.mainWork.kicker}
+      title={profile.sections.mainWork.title}
+      subtitle={profile.sections.mainWork.subtitle}
+      caseTitle={profile.sections.mainWork.caseTitle}
+      caseBody={profile.sections.mainWork.caseBody}
+      modelTitle={profile.sections.mainWork.modelTitle}
+      modelBody={profile.sections.mainWork.modelBody}
+      ctaLabel={profile.sections.mainWork.ctaLabel}
+      videoScenes={profile.sections.mainWork.videoScenes}
+      project={mainWorkProject}
     />
 
+    <WaveDivider topBg="var(--bg-cinema)" bottomBg="var(--bg)" variant="day" flip />
+
+    <!-- 02 · PRODUCTOS PROPIOS & SAAS (ANUNCERO PROTAGONISTA) -->
+    <ProjectsSection
+      id="productos"
+      kicker={profile.sections.saas.kicker}
+      title={profile.sections.saas.title}
+      subtitle={profile.sections.saas.subtitle}
+      labels={profile.sections.labels}
+      projects={saasProjects}
+    />
+
+    <WaveDivider topBg="var(--bg)" bottomBg="var(--bg-warm)" variant="shore" />
+
+    <!-- 03 · ENTREGAS A MEDIDA & CÓDIGO CERRADO (ARENA CÁLIDA) -->
+    <DeliveredSection
+      kicker={profile.sections.delivered.kicker}
+      title={profile.sections.delivered.title}
+      subtitle={profile.sections.delivered.subtitle}
+      items={profile.sections.delivered.items}
+    />
+
+    <WaveDivider topBg="var(--bg-warm)" bottomBg="var(--bg)" variant="day" flip />
+
+    <!-- 04 · OPEN SOURCE & SOLUCIONES PUNTUALES -->
+    <ProjectsSection
+      id="open-source"
+      kicker={profile.sections.opensource.kicker}
+      title={profile.sections.opensource.title}
+      subtitle={profile.sections.opensource.subtitle}
+      labels={profile.sections.labels}
+      projects={openSourceProjects}
+      archiveTitle={profile.sections.opensource.archiveTitle}
+      archiveItems={profile.sections.opensource.archiveItems}
+    />
+
+    <div class="container-atelier" aria-hidden="true">
+      <div class="hairline-rule"></div>
+    </div>
+
+    <!-- 05 · FILOSOFÍA UX/CRO & CRECIMIENTO VERIFICABLE (DEL REPO DE PRESENTACIÓN) -->
+    <CraftProofSection
+      kicker={profile.sections.craft.kicker}
+      title={profile.sections.craft.title}
+      subtitle={profile.sections.craft.subtitle}
+      principlesTitle={profile.sections.craft.principlesTitle}
+      principles={profile.sections.craft.principles}
+      proofs={profile.sections.craft.proofs}
+    />
+
+    <div class="container-atelier" aria-hidden="true">
+      <div class="hairline-rule"></div>
+    </div>
+
+    <!-- 06 · CRITERIO TÉCNICO & SOBRE MÍ -->
     <StackSection
+      kicker={profile.sections.stack.kicker}
       title={profile.sections.stack.title}
       subtitle={profile.sections.stack.subtitle}
       groups={profile.sections.stack.groups}
     />
 
     <AboutSection
+      kicker={profile.sections.about.kicker}
       title={profile.sections.about.title}
       paragraphs={profile.sections.about.paragraphs}
       highlights={profile.sections.about.highlights}
@@ -85,6 +158,8 @@ const knowsAbout = profile.sections.stack.groups.flatMap((group) => group.items)
       availabilityValue={profile.sections.about.availabilityValue}
     />
   </main>
+
+  <WaveDivider topBg="var(--bg)" bottomBg="var(--bg-cinema)" variant="night" />
 
   <SiteFooter
     title={profile.sections.contact.title}
@@ -99,4 +174,13 @@ const knowsAbout = profile.sections.stack.groups.flatMap((group) => group.items)
     backToTopLabel={profile.a11y.backToTopLabel}
     socials={profile.socials}
   />
+
+  <MediaLightbox />
 </BaseLayout>
+
+<script>
+  import { cleanupPageInteractions, initPageInteractions } from '@/lib/interactions';
+
+  document.addEventListener('astro:page-load', initPageInteractions);
+  document.addEventListener('astro:before-swap', cleanupPageInteractions);
+</script>

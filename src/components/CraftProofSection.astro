@@ -1,0 +1,74 @@
+---
+import type { ImageMetadata } from 'astro';
+import ProjectMedia from './ProjectMedia.astro';
+import SectionHeader from './SectionHeader.astro';
+
+interface Principle {
+  name: string;
+  detail: string;
+}
+
+interface ProofCard {
+  title: string;
+  metric: string;
+  tone: 'blue' | 'emerald' | 'indigo' | 'amber' | 'cyan' | 'coral';
+  summary: string;
+  image: ImageMetadata;
+  imageAlt: string;
+}
+
+interface Props {
+  kicker: string;
+  title: string;
+  subtitle: string;
+  principlesTitle: string;
+  principles: Principle[];
+  proofs: ProofCard[];
+}
+
+const { kicker, title, subtitle, principlesTitle, principles, proofs } = Astro.props;
+---
+
+<!-- Capítulo de Psicología UX/CRO y Pruebas Reales de Google Ads & SEO (de la presentación del repo) -->
+<section id="criterio-producto" class="py-16 lg:py-24" data-spotlight-scope>
+  <div class="container-atelier">
+    <SectionHeader kicker={kicker} title={title} subtitle={subtitle} />
+
+    <!-- Principios UX/CRO abiertos en 4 columnas tipográficas sin encierro de cajas -->
+    <div class="mb-14 border-y border-border py-8 lg:mb-16">
+      <p class="type-meta mb-6 text-muted uppercase">{principlesTitle}</p>
+      <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {principles.map((p, idx) => (
+          <div class="space-y-2">
+            <p class="type-meta text-accent">0{idx + 1}</p>
+            <h3 class="font-display text-lg font-medium text-fg">{p.name}</h3>
+            <p class="text-sm leading-relaxed text-fg-secondary">{p.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Dos pruebas reales verificables (Google Ads Search + Search Console) con imagen 100% full-bleed -->
+    <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
+      {proofs.map((proof) => (
+        <article data-tilt-card class="atelier-card reveal-on-scroll flex min-w-0 flex-col">
+          <ProjectMedia
+            image={proof.image}
+            alt={proof.imageAlt}
+            title={proof.title}
+            sizes="(max-width: 1023px) 100vw, 48vw"
+            tone="light"
+          />
+          <div class="flex flex-col gap-3 p-6 sm:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-2.5">
+              <h3 class="type-card text-fg">{proof.title}</h3>
+              <span class="metric-badge" data-tone={proof.tone}>{proof.metric}</span>
+            </div>
+            <p class="text-sm leading-relaxed text-fg-secondary">{proof.summary}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+

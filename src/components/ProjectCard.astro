@@ -19,57 +19,145 @@ const { data } = project;
 
 const isFeatured = data.layoutVariant === 'featured' || data.layoutVariant === 'featured-reverse';
 const isReversed = data.layoutVariant === 'featured-reverse';
+const isGravoz = data.links.store?.includes('open-vsx.org/extension/mylnzon58/gravoz') ?? false;
+const repoMatch = data.links.repo?.match(/^https:\/\/github\.com\/mylnzon58\/([^/?#]+)/i);
+const repoSlug = repoMatch ? repoMatch[1].toLowerCase() : undefined;
 
 const colSpanClass = isFeatured
   ? 'lg:col-span-12'
-  : data.layoutVariant === 'wide'
-    ? 'lg:col-span-7'
-    : 'lg:col-span-5';
+  : data.layoutVariant === 'half'
+    ? 'lg:col-span-6'
+    : data.layoutVariant === 'wide'
+      ? 'lg:col-span-7'
+      : 'lg:col-span-5';
 
 const mediaSizes = isFeatured
   ? '(max-width: 1023px) 100vw, 58vw'
-  : data.layoutVariant === 'wide'
-    ? '(max-width: 1023px) 100vw, 56vw'
-    : '(max-width: 1023px) 100vw, 42vw';
-
-const mediaAspect = data.mediaAspect === '16/9' ? 'aspect-[16/9]' : 'aspect-[16/10]';
+  : data.layoutVariant === 'half'
+    ? '(max-width: 1023px) 100vw, 48vw'
+    : data.layoutVariant === 'wide'
+      ? '(max-width: 1023px) 100vw, 56vw'
+      : '(max-width: 1023px) 100vw, 42vw';
 ---
 
-<article class={`atelier-card reveal-on-scroll min-w-0 ${colSpanClass}`}>
-  <div class={isFeatured ? 'grid h-full grid-cols-1 lg:grid-cols-12 lg:items-center' : 'flex h-full flex-col'}>
-    <div
-      class={
-        isFeatured
-          ? `min-w-0 lg:col-span-7 ${isReversed ? 'lg:order-2' : 'lg:order-1'}`
-          : 'min-w-0'
-      }
-    >
-      <ProjectMedia
-        image={data.image}
-        alt={data.imageAlt}
-        sizes={mediaSizes}
-        aspectClass={mediaAspect}
-        tone={data.mediaTone}
-        position={data.mediaPosition}
-        fit={data.mediaFit}
-      />
-    </div>
+{isFeatured ? (
+  <article class={`reveal-on-scroll min-w-0 py-2 ${colSpanClass}`}>
+    <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+      <div class={`min-w-0 lg:col-span-7 ${isReversed ? 'lg:order-2' : 'lg:order-1'}`}>
+        <ProjectMedia
+          image={data.image}
+          alt={data.imageAlt}
+          title={data.title}
+          sizes={mediaSizes}
+          tone={data.mediaTone}
+          standalone={true}
+        />
+      </div>
 
-    <div
-      class={
-        isFeatured
-          ? `flex min-w-0 flex-col justify-between gap-6 p-6 sm:p-8 lg:col-span-5 lg:p-9 ${
-              isReversed ? 'lg:order-1' : 'lg:order-2'
-            }`
-          : 'flex min-w-0 flex-1 flex-col justify-between gap-6 px-6 pt-3 pb-5 sm:px-8 sm:pb-6'
-      }
-    >
-      <div class="space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class={`flex min-w-0 flex-col justify-between gap-6 lg:col-span-5 ${isReversed ? 'lg:order-1' : 'lg:order-2'}`}>
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2.5">
+            <span class="type-meta text-muted">
+              {data.indexLabel} · {data.category}
+            </span>
+            <span class="metric-badge" data-tone={data.accentTone}>
+              {data.metric}
+            </span>
+          </div>
+
+          <div class="space-y-2">
+            {data.roleBadge && (
+              <span class="role-chip">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>{data.roleBadge}</span>
+              </span>
+            )}
+            <h3 class="type-card text-fg">{data.title}</h3>
+          </div>
+
+          <p class="text-sm leading-relaxed text-fg-secondary sm:text-base">
+            {data.summary}
+          </p>
+
+          <p class="flex items-start gap-2.5 text-sm leading-relaxed text-fg">
+            <CircleCheck size={16} stroke-width={2} class="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+            <span>{data.outcome}</span>
+          </p>
+
+          {data.highlights && data.highlights.length > 0 && (
+            <ul class="space-y-2 pt-1 text-sm leading-relaxed text-fg-secondary">
+              {data.highlights.map((point) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        <div class="space-y-5">
+          <ul class="flex flex-wrap gap-2" aria-label={data.title}>
+            {data.stack.map((tech) => (
+              <li class="tech-chip">{tech}</li>
+            ))}
+          </ul>
+
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1">
+            {data.links.demo && (
+              <a
+                href={data.links.demo}
+                data-magnetic
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary"
+              >
+                <Globe size={15} stroke-width={1.9} aria-hidden="true" />
+                <span>{labels.demoLabel}</span>
+                <ArrowUpRight size={15} stroke-width={2} aria-hidden="true" />
+              </a>
+            )}
+            {data.links.repo && (
+              <a
+                href={data.links.repo}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-secondary"
+              >
+                <CodeXml size={15} stroke-width={1.9} aria-hidden="true" />
+                <span>{labels.repoLabel}</span>
+                {repoSlug && (
+                  <span data-live-github-repo={repoSlug} class="github-star-pill hidden"></span>
+                )}
+                <ArrowUpRight size={15} stroke-width={1.9} aria-hidden="true" />
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+) : (
+  <article data-tilt-card class={`atelier-card reveal-on-scroll flex min-w-0 flex-col ${colSpanClass}`}>
+    <ProjectMedia
+      image={data.image}
+      alt={data.imageAlt}
+      title={data.title}
+      sizes={mediaSizes}
+      tone={data.mediaTone}
+    />
+
+    <div class="flex min-w-0 flex-1 flex-col justify-between gap-6 p-6 sm:p-7">
+      <div class="space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
           <span class="type-meta text-muted">
             {data.indexLabel} · {data.category}
           </span>
-          <span class="whitespace-nowrap rounded-full bg-accent-soft px-3.5 py-1.5 text-xs font-semibold text-accent tabular-nums">
+          <span
+            data-live-metric={isGravoz ? 'gravoz-badge' : undefined}
+            class="metric-badge"
+            data-tone={data.accentTone}
+          >
             {data.metric}
           </span>
         </div>
@@ -81,17 +169,12 @@ const mediaAspect = data.mediaAspect === '16/9' ? 'aspect-[16/9]' : 'aspect-[16/
         </p>
 
         <p class="flex items-start gap-2.5 text-sm leading-relaxed text-fg">
-          <CircleCheck
-            size={16}
-            stroke-width={2}
-            class="mt-0.5 shrink-0 text-accent"
-            aria-hidden="true"
-          />
-          <span>{data.outcome}</span>
+          <CircleCheck size={16} stroke-width={2} class="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+          <span data-live-metric={isGravoz ? 'gravoz-outcome' : undefined}>{data.outcome}</span>
         </p>
       </div>
 
-      <div class="space-y-5">
+      <div class="space-y-4">
         <ul class="flex flex-wrap gap-2" aria-label={data.title}>
           {data.stack.map((tech) => (
             <li class="tech-chip">{tech}</li>
@@ -139,11 +222,14 @@ const mediaAspect = data.mediaAspect === '16/9' ? 'aspect-[16/9]' : 'aspect-[16/
             >
               <CodeXml size={15} stroke-width={1.9} aria-hidden="true" />
               <span>{labels.repoLabel}</span>
+              {repoSlug && (
+                <span data-live-github-repo={repoSlug} class="github-star-pill hidden"></span>
+              )}
               <ArrowUpRight size={15} stroke-width={1.9} aria-hidden="true" />
             </a>
           )}
         </div>
       </div>
     </div>
-  </div>
-</article>
+  </article>
+)}

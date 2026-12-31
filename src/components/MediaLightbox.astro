@@ -1,0 +1,35 @@
+---
+import { X } from '@lucide/astro';
+---
+
+<dialog
+  id="media-lightbox"
+  data-lightbox
+  aria-modal="true"
+  aria-labelledby="lightbox-title"
+  class="lightbox-dialog"
+>
+  <div class="lightbox-dialog__inner">
+    <div class="flex items-center justify-between gap-4 border-b border-border px-5 py-3.5">
+      <p id="lightbox-title" data-lightbox-caption class="truncate text-sm font-semibold text-fg"></p>
+      <button
+        type="button"
+        data-lightbox-close
+        aria-label="Cerrar vista ampliada"
+        title="Cerrar (Esc)"
+        class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border-strong bg-surface text-fg transition-colors hover:border-accent hover:text-accent"
+      >
+        <X size={18} stroke-width={2} aria-hidden="true" />
+      </button>
+    </div>
+    <div class="flex max-h-[82vh] items-center justify-center overflow-auto bg-[var(--stage-dark)] p-3 sm:p-5">
+      <img
+        data-lightbox-img
+        src=""
+        alt=""
+        class="max-h-[76vh] w-auto rounded-lg object-contain"
+      />
+    </div>
+  </div>
+</dialog>
+
